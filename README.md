@@ -14,6 +14,8 @@ Use Tab and Enter to explore the menu. **Continue** resumes the most recently sa
 
 ![In the arena](screenshot.png)
 
+[More open projects from LowkeyWaffle](https://lowkeywaffle-projects.growngrebe64.chatgpt.site/)
+
 
 ## Features
 
