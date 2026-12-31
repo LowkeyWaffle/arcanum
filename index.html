@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Arcanum — Mage Tournament</title>
+<title>Arcanum | Free 3D spellcasting game in your browser</title>
+<meta name="description" content="Duel mages, chain spells and face adaptive bosses in 14 paths through a free, open-source 3D arena. Play with keyboard and mouse or touch.">
+<meta name="theme-color" content="#090d1c">
+<meta property="og:title" content="Arcanum — The Tournament of Mages">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Choose your challenger. Combine spells, face your mirror image or build your own duel. No account or install needed.">
+<meta property="og:image" content="https://lowkeywaffle.github.io/arcanum/preview.jpg">
+<meta property="og:image:alt" content="Arcanum tournament selection beneath a starlit castle skyline">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23090d1c' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ffdc99' d='M16 2l3 11 11 3-11 3-3 11-3-11-11-3 11-3Z'/%3E%3C/svg%3E">
 <style>
   html, body { margin:0; padding:0; height:100%; overflow:hidden; background:#000; font-family:"Georgia",serif; color:#e8d8ff; user-select:none; }
   #c { display:block; }
@@ -106,46 +115,6 @@
   .cat-card:hover { border-color:#d0a0ff; box-shadow:0 0 24px rgba(200,140,255,0.4); transform:translateY(-3px); }
   .cat-card h3 { margin:0 0 6px; font-size:22px; letter-spacing:2px; }
   .cat-card p { margin:0; font-size:12px; color:#a090c0; line-height:1.5; }
-  .cat-card.mage h3 { color:#d0a0ff; text-shadow:0 0 10px #a060ff; }
-  .cat-card.demigod h3 { color:#ffcc40; text-shadow:0 0 12px #ffaa20; }
-  .cat-card.demigod { border-color:#a08020; }
-  .cat-card.god h3 { color:#ffffff; text-shadow:0 0 18px #ffffa0, 0 0 40px #ffd060; }
-  .cat-card.god { border-color:#ffd060; box-shadow:0 0 20px rgba(255,208,96,0.3); }
-  .cat-card.destroyer h3 { color:#ff1020; text-shadow:0 0 20px #ff0000, 0 0 50px #a00010, 0 0 80px #ff0000; animation:destroyPulse 1.2s ease-in-out infinite; }
-  .cat-card.destroyer { border-color:#ff0020; box-shadow:0 0 30px rgba(255,0,20,0.5); background:rgba(30,2,8,0.9); }
-  @keyframes destroyPulse { 0%,100%{text-shadow:0 0 20px #ff0000,0 0 50px #a00010;} 50%{text-shadow:0 0 35px #ff2020,0 0 80px #ff0000,0 0 120px #a00010;} }
-  .cat-card.godking h3 { color:#ffd040; text-shadow:0 0 15px #ffc020, 0 0 35px #c08010; }
-  .cat-card.godking { border-color:#c09020; }
-  .cat-card.conqueror h3 { color:#ff40ff; text-shadow:0 0 15px #e020e0, 0 0 35px #a010a0; }
-  .cat-card.conqueror { border-color:#a020c0; }
-  .cat-card.godkiller h3 { color:#ff2020; text-shadow:0 0 18px #ff0000, 0 0 40px #c00000; }
-  .cat-card.godkiller { border-color:#c00010; box-shadow:0 0 25px rgba(200,0,0,0.4); }
-  .cat-card.primordial h3 { color:#40ff20; text-shadow:0 0 18px #30e010, 0 0 40px #20a008; }
-  .cat-card.primordial { border-color:#30a010; box-shadow:0 0 25px rgba(40,200,20,0.3); background:rgba(8,20,5,0.9); }
-  .cat-card.creator h3 { color:#ffffff; text-shadow:0 0 20px #ffffff, 0 0 50px #80c0ff, 0 0 100px #4060ff; animation:creatorPulse 2s ease-in-out infinite; }
-  .cat-card.creator { border-color:#ffffff; box-shadow:0 0 35px rgba(255,255,255,0.4), 0 0 60px rgba(100,150,255,0.2); background:linear-gradient(135deg,rgba(10,8,30,0.95),rgba(20,15,50,0.95)); }
-  @keyframes creatorPulse { 0%,100%{text-shadow:0 0 20px #fff,0 0 50px #80c0ff;} 50%{text-shadow:0 0 30px #fff,0 0 70px #80c0ff,0 0 120px #4060ff;} }
-  .cat-card.lector h3 { color:#ffb070; text-shadow:0 0 16px #d97757, 0 0 40px #b04020, 0 0 80px #602010; animation:lectorPulse 1.6s ease-in-out infinite; letter-spacing:5px; }
-  .cat-card.lector { border-color:#d97757; box-shadow:0 0 30px rgba(217,119,87,0.45), 0 0 60px rgba(180,80,40,0.18); background:linear-gradient(135deg,rgba(28,14,4,0.95),rgba(15,8,4,0.95)); }
-  @keyframes lectorPulse { 0%,100%{text-shadow:0 0 16px #d97757,0 0 40px #b04020;} 50%{text-shadow:0 0 28px #ffb070,0 0 60px #d97757,0 0 100px #b04020;} }
-  .cat-card.chosen h3 { color:#80ffd0; text-shadow:0 0 16px #40c0a0, 0 0 40px #208060; letter-spacing:5px; }
-  .cat-card.chosen { border-color:#40c0a0; box-shadow:0 0 28px rgba(64,192,160,0.4), 0 0 60px rgba(32,128,96,0.18); background:linear-gradient(135deg,rgba(4,20,16,0.95),rgba(8,12,18,0.95)); }
-  /* Special encounter cards (promoted out of per-card inline styles) */
-  .cat-card.synergy h3 { color:#ffd060; text-shadow:0 0 15px #ffa020, 0 0 40px #ff4010; letter-spacing:3px; }
-  .cat-card.synergy { border-color:#ffd060; background:linear-gradient(135deg,rgba(30,5,10,0.9),rgba(10,5,30,0.9)); }
-  .cat-card.teacher h3 { color:#ffd080; text-shadow:0 0 20px #c09030, 0 0 50px #806020, 0 0 90px #403010; letter-spacing:4px; font-size:20px; }
-  .cat-card.teacher { border-color:#c0a050; box-shadow:0 0 40px rgba(200,160,80,0.4), 0 0 80px rgba(200,160,80,0.15); background:linear-gradient(135deg,rgba(20,15,5,0.95),rgba(15,10,25,0.95)); }
-  .cat-card.teacher p { color:#a09070; }
-  .cat-card.teacher .warn { color:#ff6040; font-size:10px; }
-  .cat-card.mirage h3 { color:#e0a0ff; text-shadow:0 0 18px #c060ff, 0 0 45px #802080, 0 0 80px #401040; letter-spacing:4px; font-size:20px; }
-  .cat-card.mirage { border-color:#c060ff; box-shadow:0 0 35px rgba(192,96,255,0.45), 0 0 70px rgba(160,60,200,0.20); background:linear-gradient(135deg,rgba(20,5,30,0.95),rgba(8,4,20,0.95)); }
-  .cat-card.mirage p { color:#a888c0; }
-  .cat-card.mirage .meta { color:#ff80ff; font-size:10px; }
-  .cat-card.lector p { color:#c0a080; }
-  .cat-card.lector .meta { color:#ffb070; font-size:10px; }
-  .cat-card.chosen p { color:#90b0a0; }
-  .cat-card.chosen .meta { color:#80ffd0; font-size:10px; }
-
   /* Menu page layout — extracted from repeated inline style="max-height:60vh;..." */
   .menu-page-inner { max-height:60vh; overflow-y:auto; padding:0 14px; }
   .menu-page-inner.narrow { max-width:760px; margin:0 auto; padding:0 20px; }
@@ -372,17 +341,6 @@
   #charge, #awakenedTimer { border-radius:6px; box-shadow:0 0 10px rgba(255,190,80,0.3); }
   #msg { font-weight:700; letter-spacing:5px; background:linear-gradient(180deg,#fff6d8,#ffd060 55%,#e09030); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:none; filter:drop-shadow(0 0 14px rgba(255,200,90,0.65)) drop-shadow(0 0 34px rgba(150,90,255,0.45)); }
   #sub { letter-spacing:2px; }
-  #start { background:
-      radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,0.85), transparent 60%), radial-gradient(1px 1px at 27% 72%, rgba(210,190,255,0.8), transparent 60%),
-      radial-gradient(1.4px 1.4px at 41% 33%, rgba(255,235,200,0.8), transparent 60%), radial-gradient(1px 1px at 58% 12%, rgba(255,255,255,0.7), transparent 60%),
-      radial-gradient(1.2px 1.2px at 73% 64%, rgba(200,180,255,0.8), transparent 60%), radial-gradient(1px 1px at 88% 26%, rgba(255,255,255,0.8), transparent 60%),
-      radial-gradient(1.3px 1.3px at 93% 82%, rgba(255,230,190,0.7), transparent 60%), radial-gradient(1px 1px at 6% 88%, rgba(255,255,255,0.7), transparent 60%),
-      radial-gradient(ellipse at 50% 0%, rgba(90,40,160,0.45), transparent 62%), radial-gradient(ellipse at 50% 110%, rgba(150,70,60,0.22), transparent 60%),
-      linear-gradient(180deg, #0a0420, #04020c); }
-  #start h1 { font-weight:700; letter-spacing:9px; color:transparent; background:linear-gradient(180deg,#ffffff 0%,#dcc0ff 45%,#8e4fe0 100%); -webkit-background-clip:text; background-clip:text;
-    text-shadow:none; filter:drop-shadow(0 0 22px rgba(160,96,255,0.65)); animation:titleIn 1.1s cubic-bezier(.2,.8,.2,1) both; }
-  #start h2 { color:var(--gold); letter-spacing:6px; font-weight:600; text-shadow:0 0 14px rgba(255,208,96,0.55); animation:titleIn 1.1s .12s cubic-bezier(.2,.8,.2,1) both; }
-  @keyframes titleIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
   #start button { background:linear-gradient(180deg,#6a3cb4,#3c1c78); border:1px solid #c49aff; border-radius:10px; box-shadow:0 6px 20px rgba(60,20,120,0.6), 0 0 18px rgba(150,90,230,0.4), inset 0 1px 0 rgba(255,255,255,0.2); transition:transform .15s, box-shadow .15s; }
   #start button:hover { background:linear-gradient(180deg,#7c4ccc,#4a2490); transform:translateY(-1px); }
   .cat-card { border-radius:14px; border-width:1px; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; background-image:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0) 40%); }
@@ -400,6 +358,81 @@
   .tb.fire { background:radial-gradient(circle at 35% 28%, rgba(220,90,40,0.7), rgba(60,14,10,0.78) 72%); }
   #joy { background:radial-gradient(circle, rgba(40,20,80,0.35) 0%, rgba(20,10,45,0.5) 70%); }
   @media (prefers-reduced-motion: reduce) { #start h1, #start h2 { animation:none; } .cat-card, #start button { transition:none; } }
+/* Observatory menu. All illustrations are inline and static. */
+#start,#warnGate{background:#090d1c;color:#fff0d7;box-sizing:border-box;overflow:auto;isolation:isolate;scrollbar-color:#50475c #090d1c}
+#start{justify-content:flex-start;padding:0 18px 42px}
+.vista{position:absolute;top:0;left:0;width:100%;height:365px;z-index:-1;pointer-events:none}
+#start>*:not(.vista){flex-shrink:0}
+#start h1,#warnGate .wordmark{font:normal clamp(44px,5.8vw,84px)/1 Georgia,serif;letter-spacing:.16em;padding-left:.16em;color:#fff0cf;filter:none;background:none;text-shadow:0 3px 20px #130e28;animation:none;margin:0}
+#start h2,#warnGate .subtitle{font:600 12px/1.5 system-ui;letter-spacing:.36em;color:#ffdfad;margin:9px auto 23px;text-shadow:0 2px 8px #090d1c;animation:none}
+.crest{color:#ffdaa0;width:62px;height:58px;display:block;margin:18px auto 3px}
+#menuTabs{margin:0 auto 12px;display:flex;width:min(100%,760px);background:#090e20d9;border-block:1px solid #c7a58970}
+#menuTabs .menu-tab{flex:1;min-width:0;display:grid;place-items:center;padding:15px 3px;background:transparent;box-shadow:none;border:0;border-radius:0;color:#d9d7e9;font:600 12px/1.3 system-ui;letter-spacing:.12em}
+#menuTabs .menu-tab.active,#menuTabs .menu-tab:hover{color:#ffe6ad;background:linear-gradient(transparent,#feca7721);box-shadow:inset 0 -2px #e6bf83}
+#start .menu-page{max-height:none;overflow:visible;width:min(1060px,100%);box-sizing:border-box;padding:0}
+#start .menu-page.narrow{padding:20px;background:#101428f5;border:1px solid #373349;text-align:left;border-radius:8px}
+#start .menu-section-title{color:#edcd99;font:normal 18px Georgia;letter-spacing:.13em;text-transform:none;text-shadow:none;margin:23px auto 13px}
+#start .menu-section-title:before,#start .menu-section-title:after{background:linear-gradient(90deg,transparent,#b395726b)}
+#start .menu-section-title:after{transform:rotate(180deg)}
+#start .cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0}
+
+#start .cat-card{--ink:#c6b4ff;position:relative;min-width:0;border:1px solid color-mix(in srgb,var(--ink) 31%,#11182c);border-radius:7px;padding:16px 8px 17px;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--ink) 14%,transparent),transparent 90%),#101427;box-shadow:inset 0 0 0 4px #101427;transition:transform .17s,border-color .17s}
+#start .cat-card:is(.demigod,.godking,.lector){--ink:#f8c786}
+#start .cat-card:is(.god,.creator,.mirage){--ink:#a7dcff}
+#start .cat-card:is(.destroyer,.godkiller,.teacher){--ink:#ff9984}
+#start .cat-card:is(.primordial,.chosen){--ink:#80dac8}
+#start .cat-card.conqueror{--ink:#eba5ef}
+#start .cat-card:hover,#start .cat-card:focus-visible{transform:translateY(-3px);border-color:var(--ink)}
+#start .cat-card h3{color:var(--ink);font:normal 15px/1.25 Georgia;letter-spacing:.055em;animation:none;text-shadow:none;margin:6px auto}
+#start .cat-card p,#start .cat-card .meta,#start .cat-card .warn{font:13px/1.42 system-ui;letter-spacing:0;color:#cccbdc;text-shadow:none;animation:none}
+#start .cat-card .warn{color:#ffc6a6}
+#start .cat-card svg{width:43px;height:43px;color:var(--ink)}
+#start .cat-grid.gauntlet{grid-template-columns:repeat(4,1fr)}
+#start .gauntlet h3{font-size:19px}
+#start .gauntlet svg{width:56px;height:56px}
+#start :focus-visible,#warnGate :focus-visible{outline:2px solid #ffe7a6;outline-offset:3px}
+#start .opt-btn{padding:9px 12px;margin:0;font:14px system-ui}
+#start .resume,#warnGate #warnOk{background:#f6d49f;color:#211634;font:600 15px system-ui;letter-spacing:.03em;box-shadow:none;border:1px solid #ffebc4;border-radius:6px;margin:10px auto 0;padding:13px 22px}
+#start .resume:hover,#warnGate #warnOk:hover{background:#ffe7b9}
+#warnGate{display:block;text-align:center;padding:0 16px 26px}
+#warnGate .box{margin:30px auto 0;padding:30px clamp(16px,4vw,40px);background:#111529f7;border:1px solid #a28a6e;border-radius:8px;box-shadow:0 14px 45px #05091b}
+#warnGate h2{font:normal 23px Georgia;letter-spacing:.02em;color:#ffe4b5}
+#warnGate p,#warnGate label{font:15px/1.65 system-ui;color:#ddddea}
+#warnGate label{display:flex;align-items:center;justify-content:center;gap:9px;margin:20px auto 10px}
+#warnGate input{width:18px;height:18px;accent-color:#ffdc96}
+@media(max-width:920px){#start .cat-grid{grid-template-columns:repeat(3,1fr)}#menuTabs .menu-tab{font-size:11px;letter-spacing:.045em}}
+@media(max-width:680px){
+ #start{padding:0 12px 32px}.vista{height:257px}
+ #start,#warnGate{overflow-x:hidden}
+ #start h1,#warnGate .wordmark{font-size:10vw}
+ #start h2,#warnGate .subtitle{font-size:10px;letter-spacing:.21em;margin:8px auto 16px}
+ .crest{width:42px;height:46px;margin:12px auto 2px}
+ #menuTabs .menu-tab{font-size:clamp(9px,2.45vw,12px);padding:10px 0;letter-spacing:0;min-height:27px}
+ #start .cat-grid,#start .cat-grid.gauntlet{grid-template-columns:repeat(2,1fr);gap:9px}
+ #start .cat-card{padding:12px 6px}
+ #start .gauntlet svg{width:42px;height:42px}
+ #start .cat-card h3{font-size:14px}#start .cat-card p{font-size:12px}
+ #start .menu-section-title{font-size:16px;margin:14px auto 11px}
+ #start .menu-page.narrow{padding:12px}
+ #start .opt-btn{padding:8px;font-size:12px}
+ #start .opt-row{flex-wrap:wrap}
+ #start .opt-wrap .slot .info{flex:1 0 100%;min-width:0}
+ #start .gauntlet .cat-card h3{font-size:14px;letter-spacing:.02em}
+ #start .opt-wrap .slot .opt-btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){#start .cat-card:hover,#start button:hover,#start .cat-card:focus-visible{transform:none}}
+
+#start[inert]>*:not(.vista){visibility:hidden}
+#start[inert]{overflow:hidden}
+#start[inert] .vista {position:fixed}
+#warnGate{background:transparent;overflow-x:hidden}
+#start .opt-note{color:#c0bfd6}
+#start .opt-wrap h3{color:#f3d29c}
+#start .opt-btn{box-shadow:none}
+#start .opt-btn.danger{background:#44213a;color:#ffc5c1;border-color:#ad6a7d}
+#start .menu-source {font:13px system-ui;color:#c1bed7;display:inline-block;margin-top:28px;text-underline-offset:4px}
+#start .gauntlet .cat-card h3{font-size:clamp(15px,1.5vw,19px)}
+@media(max-width:680px){#start .gauntlet .cat-card svg{width:42px;height:42px}}
 </style>
 
 </head>
@@ -512,9 +545,14 @@
 <div id="sub"></div>
 
 <div id="warnGate" role="dialog" aria-modal="true" aria-labelledby="warnTitle">
+<svg class="crest" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor">
+  <circle cx="32" cy="32" r="22" stroke-dasharray="32 2.56"/><circle cx="32" cy="32" r="18" opacity=".5"/>
+  <path d="M17 17L47 47M17 47L47 17M32 1L37 27L63 32L37 37L32 63L27 37L1 32L27 27Z" fill="#252343"/>
+  <path d="M32 19L36 32L32 45L28 32Z" fill="currentColor"/></svg><div class="wordmark">ARCANUM</div><div class="subtitle">THE TOURNAMENT OF MAGES</div>
   <div class="box">
     <h2 id="warnTitle">⚠ Photosensitivity Warning</h2>
     <p>This game contains flashing lights, screen flashes and strobing visual effects that may trigger seizures in people with photosensitive epilepsy. Stop playing and consult a doctor if you feel dizzy, disoriented or experience involuntary movements.</p>
+    <label><input type="checkbox" id="gentleStart"> Reduce flashes and camera shake</label>
     <button id="warnOk" autofocus>I understand — Continue</button>
   </div>
 </div>
@@ -524,7 +562,10 @@
   try{ if(localStorage.getItem(K)==='1'){ g.remove(); return; } }catch(e){}
   document.getElementById('warnOk').addEventListener('click',function(){
     try{ localStorage.setItem(K,'1'); }catch(e){}
+    const gentle = document.getElementById('gentleStart').checked;
+    if(gentle) document.documentElement.dataset.gentle='1';
     g.remove();
+    document.dispatchEvent(new CustomEvent('acknowledge', {detail:gentle}));
   });
 })();
 </script>
@@ -622,9 +663,33 @@
 </div>
 
 
-<div id="start">
+<div id="start" inert><svg class="vista" aria-hidden="true" viewBox="0 0 1440 360" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#090d21"/><stop offset=".48" stop-color="#343363"/><stop offset=".75" stop-color="#a77396"/><stop offset="1" stop-color="#f7c28a"/></linearGradient>
+  <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#090d1c" stop-opacity="0"/><stop offset="1" stop-color="#090d1c"/></linearGradient>
+  <pattern id="stars" width="253" height="119" patternUnits="userSpaceOnUse"><path stroke="#e8e1ff" stroke-linecap="round" d="M3 57h.3m66 35h1m35 -86h.5m16 57h.1m47 34h.4m41 -66h.2m28 32h.1"/><path fill="#ffe7c0" d="M36 19l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></pattern>
+  <g id="keep">
+    <path fill="#181932" d="M0 260V122l9-5 4-60 6 59 10 6v29l17-6 6-54 5 53 17 12v-37l6-4 13-63 4-42 5 42 14 63 7 5v42l12 5 5-33 5 34 9 6v36l26-6v-50l6-5 10-49 11 49 7 4v42l26 7 4-28 7 29 33 12 50 44z"/>
+    <path fill="#444064" d="M97 52l19 63-19-6zM97 119l18 5v78l-18-13zM196 100l11 49-11-3zM196 155l9 3v49l-9-7zM146 182l36-12v12z"/>
+    <path stroke="#ffd195" stroke-width="2" d="M87 133v10m5-10v10m8 11v9m7-5v9m-62 5v6m8-6v6m137-10v6m9-7v8m23 29v5M65 189v7"/>
+    <path d="M98 29q19-13 45-2-19-2-29 10z" fill="#ac7c84"/>
+    <path fill="#101326" d="M0 153l44 28 34 2 31 15 31 1 34 25 44-3 67 23 21 15 103 37H0z"/>
+  </g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1440v360H0z"/>
+ <path fill="url(#stars)" opacity=".75" d="M0 0h1440v220H0z"/>
+ <g stroke="#f0c48e" fill="none" opacity=".3"><circle cx="720" cy="223" r="211"/><circle cx="720" cy="223" r="204" stroke-dasharray="1 9" stroke-width="5"/><path d="M414 142Q720-77 1026 142M372 102Q720-22 1068 102"/></g>
+ <path fill="#6d5881" d="M0 241L135 150l41 30 80-72 123 94 74-37 91 47 128-37 96 8 112-51 126 69 63-81 127 70 86-83 158 82v171H0Z"/>
+ <path fill="#3c355e" d="M0 169l240 30 101-66 38 35 38-11 110 76 254-57 190 38 75-37 65-27 83 58 142-90 104 83v160H0Z"/>
+ <use href="#keep" transform="translate(0 8)"/><use href="#keep" transform="translate(1440 -6) scale(-1.12 1.12)"/>
+ <path d="M0 89H1440V360H0Z" fill="url(#haze)"/>
+</svg>
+<svg class="crest" aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor">
+  <circle cx="32" cy="32" r="22" stroke-dasharray="32 2.56"/><circle cx="32" cy="32" r="18" opacity=".5"/>
+  <path d="M17 17L47 47M17 47L47 17M32 1L37 27L63 32L37 37L32 63L27 37L1 32L27 27Z" fill="#252343"/>
+  <path d="M32 19L36 32L32 45L28 32Z" fill="currentColor"/></svg>
   <h1>ARCANUM</h1>
-  <h2>— THE TOURNAMENT OF MAGES —</h2>
+  <h2>THE TOURNAMENT OF MAGES</h2>
 
   <div id="menuTabs">
     <div class="menu-tab active" onclick="switchMenuTab('tournament',this)">TOURNAMENT</div>
@@ -635,33 +700,34 @@
 
   <!-- TOURNAMENT TAB -->
   <div id="menuTournament" class="menu-page active menu-page-inner">
-    <p class="menu-tagline">Choose your challengers.</p>
+    <button id="resumeGame" class="resume" hidden></button>
 
     <div class="menu-section-title">The Gauntlet</div>
-    <div class="cat-grid">
-      <div class="cat-card mage" onclick="startCategory('mages')"><h3>MAGES</h3><p>Initiates to Grandmasters.</p></div>
-      <div class="cat-card demigod" onclick="startCategory('demigods')"><h3>DEMIGODS</h3><p>Ascended beings.</p></div>
-      <div class="cat-card god" onclick="startCategory('gods')"><h3>GODS</h3><p>Deities of the arena.</p></div>
-      <div class="cat-card destroyer" onclick="startCategory('destroyers')"><h3>DESTROYERS</h3><p>Reality-ending entities.</p></div>
+    <div class="cat-grid gauntlet">
+      <div class="cat-card mage" onclick="startCategory('mages')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M15 36L34 17M24 10L32 12L36 5L38 13L46 15L39 19L40 27L34 22L27 26L29 18Z M12 14H19M15.5 10V18"/></svg><h3>MAGES</h3><p>Initiates to Grandmasters.</p></div>
+      <div class="cat-card demigod" onclick="startCategory('demigods')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M8 15L16 21L24 9L32 21L40 15L35 31H13ZM14 36H34M24 19L27 24L24 28L21 24Z"/></svg><h3>DEMIGODS</h3><p>Ascended beings.</p></div>
+      <div class="cat-card god" onclick="startCategory('gods')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M7 24Q24 4 41 24Q24 44 7 24ZM24 17A7 7 0 1 0 24.1 17M24 5V10M11 9L14 13M37 9L34 13M24 38V43"/></svg><h3>GODS</h3><p>Deities of the arena.</p></div>
+      <div class="cat-card destroyer" onclick="startCategory('destroyers')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M25 5Q29 16 36 20Q44 34 24 41Q6 37 11 20L16 25Q15 15 25 5ZM24 41Q15 34 24 24Q34 34 24 41Z"/></svg><h3>DESTROYERS</h3><p>Reality-ending entities.</p></div>
     </div>
 
     <div class="menu-section-title">Alternate Pantheons</div>
     <div class="cat-grid">
-      <div class="cat-card godking" onclick="startCategory('godkings')"><h3>GOD-KINGS</h3><p>Rulers of divine realms.</p></div>
-      <div class="cat-card conqueror" onclick="startCategory('conquerors')"><h3>MAGE CONQUERORS</h3><p>They eat your spells.</p></div>
-      <div class="cat-card godkiller" onclick="startCategory('godkillers')"><h3>GOD-KILLERS</h3><p>Those who killed gods.</p></div>
-      <div class="cat-card primordial" onclick="startCategory('primordials')"><h3>PRIMORDIAL BEASTS</h3><p>The first monsters.</p></div>
-      <div class="cat-card creator" onclick="startCategory('creators')"><h3>CREATORS</h3><p>They wrote the rules.<br>Now they break them.</p></div>
+      <div class="cat-card godking" onclick="startCategory('godkings')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M7 24L24 7L41 24L24 41ZM15 20L19 29H29L33 20L27 23L24 17L21 23Z"/></svg><h3>GOD-KINGS</h3><p>Rulers of divine realms.</p></div>
+      <div class="cat-card conqueror" onclick="startCategory('conquerors')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M10 8L29 27L33 23L38 28L28 38L23 33L27 29L8 10ZM24 16L32 8H40V16L32 24M18 29L9 38"/></svg><h3>MAGE CONQUERORS</h3><p>They eat your spells.</p></div>
+      <div class="cat-card godkiller" onclick="startCategory('godkillers')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M24 5L29 12L26 30H22L19 12ZM14 28L24 33L34 28M24 33V42M16 19Q3 36 19 37M32 19Q45 36 29 37"/></svg><h3>GOD-KILLERS</h3><p>Those who killed gods.</p></div>
+      <div class="cat-card primordial" onclick="startCategory('primordials')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M8 9L18 19H30L40 9L37 26L30 36L24 40L18 36L11 26ZM16 24L21 26M32 24L27 26M21 33H27"/></svg><h3>PRIMORDIAL BEASTS</h3><p>The first monsters.</p></div>
+      <div class="cat-card creator" onclick="startCategory('creators')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M24 5L28 20L43 24L28 28L24 43L20 28L5 24L20 20ZM12 12L16 16M36 12L32 16M12 36L16 32M36 36L32 32"/></svg><h3>CREATORS</h3><p>They wrote the rules.<br>Now they break them.</p></div>
     </div>
 
     <div class="menu-section-title special">Special Encounters</div>
     <div class="cat-grid">
-      <div class="cat-card synergy" onclick="startCategory('synergy')"><h3>SYNERGY WAVES</h3><p>They fight together now.<br>Covering each other's weaknesses.</p></div>
-      <div class="cat-card mirage" onclick="startCategory('mirage')"><h3>MIRAGE</h3><p>A duel against your own reflection.<br>Five forms. Each one sharper.<br><span class="meta">1v1 — no roster, no modifiers</span></p></div>
-      <div class="cat-card lector" onclick="startCategory('lector')"><h3>LECTOR</h3><p>The Reader. Adapts to every spell you cast.<br>Counters in real time.<br><span class="meta">RUTHLESS — predictive AI · pre-empts charges</span></p></div>
-      <div class="cat-card teacher" onclick="startCategory('teacher')"><h3>THE TEACHER</h3><p>He taught the gods their first spell.<br>Now he will teach you.<br><span class="warn">WARNING: You cannot win.</span></p></div>
-      <div class="cat-card chosen" onclick="startCategory('chosen')"><h3>CHOSEN</h3><p>You are the matchmaker.<br>Pit any two challengers against each other.<br><span class="meta">SPECTATE · INTERVENE · HEAL · CHANNEL MANA</span></p></div>
+      <div class="cat-card synergy" onclick="startCategory('synergy')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M6 16Q14 8 24 16T42 16M6 24Q14 16 24 24T42 24M6 32Q14 24 24 32T42 32"/></svg><h3>SYNERGY WAVES</h3><p>They fight together now.<br>Covering each other's weaknesses.</p></div>
+      <div class="cat-card mirage" onclick="startCategory('mirage')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M24 6V42M18 12L7 24L18 36ZM30 12L41 24L30 36Z"/></svg><h3>MIRAGE</h3><p>A duel against your own reflection.<br>Five forms. Each one sharper.<br><span class="meta">1v1 — no roster, no modifiers</span></p></div>
+      <div class="cat-card lector" onclick="startCategory('lector')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M6 12Q15 9 24 16Q33 9 42 12V34Q33 31 24 38Q15 31 6 34ZM24 16V38M11 18L19 21M37 18L29 21"/></svg><h3>LECTOR</h3><p>The Reader. Adapts to every spell you cast.<br>Counters in real time.<br><span class="meta">RUTHLESS — predictive AI · pre-empts charges</span></p></div>
+      <div class="cat-card teacher" onclick="startCategory('teacher')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M24 7L40 15V23Q39 34 24 41Q9 34 8 23V15ZM24 15V33M16 23H32"/></svg><h3>THE TEACHER</h3><p>He taught the gods their first spell.<br>Now he will teach you.<br><span class="warn">WARNING: You cannot win.</span></p></div>
+      <div class="cat-card chosen" onclick="startCategory('chosen')"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="22.5" opacity=".38" stroke-width=".7" stroke-dasharray="31 4.34"/><path d="M8 7L38 37M40 7L10 37M7 30L17 40M41 30L31 40M8 7H16L10 13ZM40 7H32L38 13Z"/></svg><h3>CHOSEN</h3><p>You are the matchmaker.<br>Pit any two challengers against each other.<br><span class="meta">SPECTATE · INTERVENE · HEAL · CHANNEL MANA</span></p></div>
     </div>
+    <a class="menu-source" href="https://github.com/LowkeyWaffle/arcanum" rel="noopener noreferrer" target="_blank">Source code &amp; contributions ↗</a>
   </div>
 
   <!-- SPELLBOOK TAB -->
@@ -4655,17 +4721,53 @@ class FakeLight extends THREE_NS.Object3D {
 }
 THREE.PointLight = FakeLight;
 // ===== Persistent storage (local to this browser only; never sent anywhere) =====
-const STORE_OK = (() => { try { const k='__arcanum_t'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; } catch (e) { return false; } })();
-const _memStore = {};
+// A write can fail after startup (e.g. quota). Prefer the latest session copy.
+const _memStore = new Map();
 const store = {
-  get(k) { try { if (STORE_OK) return localStorage.getItem(k); } catch (e) {} return (k in _memStore) ? _memStore[k] : null; },
-  set(k, v) { try { if (STORE_OK) { localStorage.setItem(k, v); return; } } catch (e) {} _memStore[k] = v; },
-  del(k) { try { if (STORE_OK) localStorage.removeItem(k); } catch (e) {} delete _memStore[k]; }
+  get(k) {
+    if (_memStore.has(k)) return _memStore.get(k);
+    try { return localStorage.getItem(k); } catch { return null; }
+  },
+  set(k, v) {
+    try {
+      if (v === null) localStorage.removeItem(k);
+      else localStorage.setItem(k, v);
+      _memStore.delete(k);
+      return true;
+    } catch {
+      _memStore.set(k, v);
+      return false;
+    }
+  },
+  del(k) { return this.set(k, null); }
 };
 const OPT_DEFAULTS = { sens: 1, invertY: false, fov: 72, quality: IS_TOUCH ? 'medium' : 'high', flash: 1, shake: 1, fps: false, autosave: true, adaptive: true };
 const OPT = Object.assign({}, OPT_DEFAULTS);
-try { Object.assign(OPT, JSON.parse(store.get('arcanum.v1.opts') || '{}')); } catch (e) {}
-const renderer = new THREE.WebGLRenderer({ canvas, antialias:false, powerPreference:'high-performance' })  /* scene renders into the composer's own (MSAA) target, so canvas AA would be wasted work */;
+try {
+  const saved = JSON.parse(store.get('arcanum.v1.opts') || '{}');
+  const ranges = { sens:[0.3,2.5], fov:[60,100], flash:[0,1], shake:[0,1] };
+  for (const key of Object.keys(OPT_DEFAULTS)) {
+    const value = saved?.[key];
+    if (key in ranges) {
+      const [min, max] = ranges[key];
+      if (Number.isFinite(value)) OPT[key] = Math.min(max, Math.max(min, value));
+    } else if (key === 'quality' ? ['low','medium','high'].includes(value) : typeof value === 'boolean') {
+      OPT[key] = value;
+    }
+  }
+} catch { /* Keep defaults for unreadable options. */ }
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias:false, powerPreference:'high-performance' });
+} catch (error) {
+  const message = document.createElement('p');
+  message.setAttribute('role','alert');
+  message.textContent = 'Arcanum needs WebGL 2. Enable hardware acceleration or try a different browser.';
+  const start = document.getElementById('start');
+  start.replaceChildren(message);
+  start.inert = false;
+  throw error;
+}  /* scene renders into the composer's own (MSAA) target, so canvas AA would be wasted work */;
 renderer.setPixelRatio(IS_TOUCH ? 1 : Math.min(window.devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -13431,6 +13533,9 @@ window.switchMenuTab = function(tab, el) {
   const ids = { tournament:'menuTournament', spellbook:'menuSpellbook', codex:'menuCodex', saves:'menuSaves' };
   document.getElementById(ids[tab]).classList.add('active');
   el.classList.add('active');
+  if (tab === 'tournament') updateResume();
+  document.querySelectorAll('.menu-tab').forEach(t => t.setAttribute('aria-pressed', String(t === el)));
+  document.getElementById('start').scrollTop = 0;
 };
 
 window.startCategory = function(cat) {
@@ -13439,6 +13544,7 @@ window.startCategory = function(cat) {
   document.getElementById('start').style.display = 'none';
   document.getElementById('settingsBtn').style.display = 'block';
   canvas.requestPointerLock();
+  if (!started) requestAnimationFrame(animate);
   started = true;
   if (cat === 'synergy') {
     tournament.round = tournament.roster.length + 1;
@@ -13498,7 +13604,20 @@ const SAVE_KEY = 'arcanum.v1.saves', OPT_KEY = 'arcanum.v1.opts', PENDING_KEY = 
 const SAVE_SLOTS = [['auto','Autosave'],['s1','Slot 1'],['s2','Slot 2'],['s3','Slot 3']];
 const CAT_LABEL = { mages:'Mages', demigods:'Demigods', gods:'Gods', destroyers:'Destroyers', godkings:'God-Kings', conquerors:'Mage Conquerors', godkillers:'God-Killers', primordials:'Primordial Beasts', creators:'Creators', synergy:'Synergy Waves' };
 
-function readSaves() { try { const o = JSON.parse(store.get(SAVE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+function readSaves() {
+  const slots = Object.create(null);
+  try {
+    const data = JSON.parse(store.get(SAVE_KEY) || '{}');
+    for (const [id] of SAVE_SLOTS) {
+      const e = data?.[id];
+      if (!e || typeof e.cat !== 'string' || !Object.hasOwn(CAT_LABEL, e.cat)) continue;
+      if (!Number.isSafeInteger(e.round) || e.round < 0 || e.round > 2147483646) continue;
+      if (!Number.isSafeInteger(e.score) || !Number.isFinite(e.t)) continue;
+      slots[id] = { ...e, next: typeof e.next === 'string' ? e.next : null };
+    }
+  } catch { /* Keep the original storage untouched when parsing fails. */ }
+  return slots;
+}
 function writeSaves(o) { store.set(SAVE_KEY, JSON.stringify(o)); }
 function saveOpts() { store.set(OPT_KEY, JSON.stringify(OPT)); }
 function isSaveable() {
@@ -13520,7 +13639,7 @@ function applyLoad(e) {
   if (!e || !(CATEGORY_OFFSETS[e.cat] !== undefined || e.cat === 'synergy')) return;
   window.startCategory(e.cat);
   tournament.round = Math.max(0, e.round | 0);
-  player.score = e.score | 0;
+  player.score = e.score;
   lastAutoSaved = tournament.round;
   bigFlash('GAME LOADED', 'Round ' + (tournament.round + 1) + ' — click or tap to resume');
   tournament.waitingForNext = true;
@@ -13530,14 +13649,19 @@ function loadSlot(id) {
   const e = readSaves()[id]; if (!e) return 'That slot is empty.';
   if (started) {
     if (!confirm('Load this save? Your current progress in this run will be lost unless you saved it.')) return '';
-    store.set(PENDING_KEY, id); location.reload(); return 'Loading…';
+    if (_memStore.has(SAVE_KEY) || !store.set(PENDING_KEY, id)) {
+      return 'Cannot reload a session-only save. Keep this page open and check browser storage.';
+    }
+    location.reload(); return 'Loading…';
   }
   applyLoad(e); return '';
 }
 function fmtSave(e) {
   const d = new Date(e.t);
   const when = isNaN(d) ? '' : d.toLocaleString([], { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
-  const prog = e.round >= tournament.roster.length ? 'Roster cleared' : ('Round ' + (e.round + 1) + (e.next ? ' — ' + e.next : ''));
+  const name = document.createElement('span');
+  name.textContent = e.next || '';
+  const prog = e.round >= tournament.roster.length ? 'Roster cleared' : ('Round ' + (e.round + 1) + (e.next ? ' — ' + name.innerHTML : ''));
   return '<b>' + (CAT_LABEL[e.cat] || e.cat) + '</b> · ' + prog + '<br>Score ' + (e.score || 0).toLocaleString() + ' · ' + when;
 }
 
@@ -13616,20 +13740,26 @@ function refreshSaves(msg) {
     }).join('');
   });
   document.querySelectorAll('.opt-wrap .save-note').forEach(n => {
-    n.textContent = (STORE_OK ? '' : 'Saving to this browser is unavailable here, so saves last only until you close the page. ') +
+    n.textContent = (_memStore.size ? 'Storage unavailable. Recent changes may be lost on reload. ' : '') +
       (can ? 'Saves record your tournament mode, round and score. Loading restarts at the start of that round.' : 'Start a tournament mode (Mages, Demigods, Gods…) to enable manual saving. Autosave runs after each round.');
   });
   if (msg !== undefined) document.querySelectorAll('.opt-wrap .save-msg').forEach(m => m.textContent = msg);
 }
 function initOptionsUI() {
-  document.querySelectorAll('.opt-wrap').forEach(w => { w.innerHTML = OPT_UI; });
+  document.querySelectorAll('.opt-wrap').forEach(w => {
+    w.innerHTML = OPT_UI;
+    for (const el of w.querySelectorAll('[data-o]')) {
+      el.id = w.id + '-' + el.dataset.o;
+      el.closest('.opt-row').querySelector('label').htmlFor = el.id;
+    }
+   });
   syncOptInputs(); refreshSaves('');
   document.querySelectorAll('.opt-wrap').forEach(w => {
     w.addEventListener('input', ev => {
       const el = ev.target.closest('[data-o]'); if (!el) return;
       const k = el.dataset.o;
       OPT[k] = el.type === 'checkbox' ? el.checked : (el.tagName === 'SELECT' ? el.value : parseFloat(el.value));
-      saveOpts(); applyOptions(); syncOptInputs();
+      saveOpts(); applyOptions(); syncOptInputs(); refreshSaves();
     });
     w.addEventListener('click', ev => {
       const b = ev.target.closest('[data-a]'); if (!b || b.disabled) return;
@@ -13642,7 +13772,7 @@ function initOptionsUI() {
       else if (a === 'wipe') {
         if (confirm('Delete ALL saves and settings stored by this game in this browser?')) {
           store.del(SAVE_KEY); store.del(OPT_KEY); store.del(PENDING_KEY); store.del('arcanum.v1.warnAck');
-          Object.assign(OPT, OPT_DEFAULTS); applyOptions(); syncOptInputs(); refreshSaves('All saved data deleted.');
+          Object.assign(OPT, OPT_DEFAULTS); applyOptions(); syncOptInputs(); refreshSaves(_memStore.size ? 'Could not clear persistent data. Check browser storage.' : 'All saved data deleted.');
         }
       }
     });
@@ -13684,6 +13814,37 @@ function warmShaders() {
 }
 initOptionsUI();
 applyOptions();
+const menu = document.getElementById('start');
+const resume = document.getElementById('resumeGame');
+const updateResume = () => {
+  const latest = Object.entries(readSaves()).sort((a,b) => b[1].t - a[1].t)[0];
+  resume.hidden = !latest;
+  if (!latest) return;
+  const [id, save] = latest;
+  resume.textContent = 'Continue ' + CAT_LABEL[save.cat] + ' · Round ' + (save.round + 1);
+  resume.onclick = () => loadSlot(id);
+};
+updateResume();
+menu.querySelectorAll('.cat-card, .menu-tab').forEach(item => {
+  item.tabIndex = 0;
+  item.setAttribute('role','button');
+  if (item.matches('.menu-tab')) item.setAttribute('aria-pressed',String(item.classList.contains('active')));
+  item.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) item.click();
+  });
+});
+function openMenu(gentle) {
+  menu.inert = false;
+  if (gentle) menu.querySelector('[data-a="comfort"]').click();
+  menu.querySelector('.menu-tab.active').focus({preventScroll:true});
+}
+if (document.getElementById('warnGate')) {
+  document.addEventListener('acknowledge', event => openMenu(event.detail), {once:true});
+ } else if (document.documentElement.dataset.gentle) openMenu(true);
+else menu.inert = false;
 setTimeout(warmShaders, 120);
 { // resume a load requested from inside a run
   const pend = store.get(PENDING_KEY);
@@ -13954,6 +14115,7 @@ window.beginChosenMatch = function() {
   if (_chosenSel.idxA == null || _chosenSel.idxB == null) return;
   document.getElementById('matchmaker').style.display = 'none';
   document.getElementById('settingsBtn').style.display = 'block';
+  if (!started) requestAnimationFrame(animate);
   started = true;
   // Wipe any existing fighters from a prior match
   for (const e of [...enemies]) {
@@ -16243,8 +16405,8 @@ function adaptResolution(rawDt) {
 
 let _lastTime = 0;
 function animate(now) {
+  if (!started) return;
   requestAnimationFrame(animate);
-  if (!started) return; // skip full render when on menu
   if (!_lastTime) { _lastTime = now; clock.getDelta(); return; }
   clock.getDelta(); // keep clock.elapsedTime advancing
   // Delta time clamped to prevent spiral of death
@@ -16257,7 +16419,6 @@ function animate(now) {
   dustMat.uniforms.t.value = now * 0.001;
   composer.render();
 }
-requestAnimationFrame(animate);
 
 addEventListener('resize', () => {
   camera.aspect = innerWidth/innerHeight;

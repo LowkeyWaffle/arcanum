@@ -2,9 +2,17 @@
 
 A first-person 3D spellcasting arena game that runs entirely in your browser. Fight through tournaments of mages, gods and primordial beasts, chain spells into combos, and survive bosses that adapt to how you play.
 
-**Play it:** https://lowkeywaffle.github.io/arcanum/  *(replace after enabling GitHub Pages)*
+**Play it:** https://lowkeywaffle.github.io/arcanum/
 
-![Arcanum screenshot](screenshot.png)
+![The tournament selection screen](preview.jpg)
+
+**First duel** — Choose Mages. Hold and release the left mouse button for Fire Bolt. Use Q for your shield or F to heal. On touchscreens, rotate to landscape and use the on-screen controls. The first screen offers reduced flashes and camera shake. Flashing effects remain.
+
+Use Tab and Enter to explore the menu. **Continue** resumes the most recently saved tournament. For a different slot, open Saves & Options.
+
+[Report a gameplay issue](https://github.com/LowkeyWaffle/arcanum/issues) · [Contribute](CONTRIBUTING.md)
+
+![In the arena](screenshot.png)
 
 
 ## Features
@@ -74,17 +82,21 @@ The in-game **Spellbook** button lists every spell, and the **Sacred Codex** in 
 No build step. Just open the file:
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/LowkeyWaffle/arcanum.git
+cd arcanum
 # open index.html in a modern browser
 ```
 
 Or serve it locally:
 
 ```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
+python3 -m http.server 8000 --bind 127.0.0.1
+# then visit http://127.0.0.1:8000
 ```
+
+If the game warns that storage is unavailable, keep the tab open. Changes held in memory disappear on reload. The game blocks in-run loads that would require reloading a temporary save.
+
+See [Contributing](CONTRIBUTING.md) for browser tests and reporting guidance.
 
 ## Deploy with GitHub Pages
 
@@ -95,7 +107,7 @@ python3 -m http.server 8000
 
 ## Browser support
 
-Requires WebGL. Tested approach targets current Chrome, Edge, Firefox and Safari on desktop, and Chrome / Safari on phones. Older or low-end phones may drop frames in large late-game fights.
+Requires WebGL 2. Tested approach targets current Chrome, Edge, Firefox and Safari on desktop, and Chrome / Safari on phones. Older or low-end phones may drop frames in large late-game fights.
 
 ## Saves and options
 
@@ -109,7 +121,7 @@ Open **Saves & Options** from the main menu, or scroll down in the in-game **Spe
 
 ## Privacy
 
-The game runs entirely on your device. It makes no network requests and has no analytics, tracking, cookies or third-party scripts. It uses your browser's local storage only to keep your saves, settings and the fact that you accepted the health warning. That data stays on your device and is never sent anywhere. Clearing your browser data, or using **Delete all saved data**, removes it. Because nothing is collected, there is no personal data to request or delete from a server.
+The game runs entirely on your device. After the HTML loads, play needs no network connection. The game bundles three.js locally and has no analytics or tracking. The source link opens GitHub when selected. It uses your browser's local storage only to keep your saves, settings and the fact that you accepted the health warning. That data stays on your device and is never sent anywhere. Clearing your browser data, or using **Delete all saved data**, removes it. Because nothing is collected, there is no personal data to request or delete from a server.
 
 ## Health notice
 
@@ -124,6 +136,6 @@ The game runs entirely on your device. It makes no network requests and has no a
 
 ## Credits and licenses
 
-- Game design and code: **<your name / handle>**
+- Game design and code: **LowkeyWaffle**
 - 3D rendering: [three.js](https://threejs.org/), MIT License, bundled in the game file. Keep its copyright notice if you redistribute.
 - All characters, names and lore are original to this project. Any resemblance to existing trademarks is unintentional; if you fork it, avoid using third-party brand names.
